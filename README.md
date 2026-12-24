@@ -12,9 +12,9 @@ Every theme ships with synchronized **light and dark modes**, native browser UI 
 
 Grab the latest packaged release from **[GitHub Releases (v1.0.0)](https://github.com/akadityapathak/theme-builder/releases/latest)**:
 
-- **[`theme-builder-v1.0.0.zip`](https://github.com/akadityapathak/theme-builder/releases/download/v1.0.0/theme-builder-v1.0.0.zip)** — Complete skill, CSS themes, JSON tokens, contrast checker, interactive preview, README, and CC BY 4.0 license.
-- **[`theme-builder-css-v1.0.0.zip`](https://github.com/akadityapathak/theme-builder/releases/download/v1.0.0/theme-builder-css-v1.0.0.zip)** — Lightweight bundle with just the CSS theme files, `palettes.json`, and `LICENSE`.
-- **[`all-themes.css`](https://github.com/akadityapathak/theme-builder/releases/download/v1.0.0/all-themes.css)** — Single drop-in stylesheet containing all 8 themes.
+- **[`theme-builder v1.0.0 (ZIP)`](https://github.com/akadityapathak/theme-builder/archive/refs/tags/v1.0.0.zip)** — Complete skill, CSS themes, JSON tokens, contrast checker, interactive preview, README, and CC BY 4.0 license.
+- **[`theme-builder v1.0.0 (TAR.GZ)`](https://github.com/akadityapathak/theme-builder/archive/refs/tags/v1.0.0.tar.gz)** — Same full bundle as a compressed tarball.
+- **[`all-themes.css` (Raw)](https://raw.githubusercontent.com/akadityapathak/theme-builder/v1.0.0/themes/all-themes.css)** — Single drop-in stylesheet containing all 8 themes.
 
 Or download the live `main` branch directly: **[Download ZIP](https://github.com/akadityapathak/theme-builder/archive/refs/heads/main.zip)**.
 
@@ -52,7 +52,7 @@ curl -fsSLO https://raw.githubusercontent.com/akadityapathak/theme-builder/v1.0.
 
 ### Option 5: Install as an AI Agent Skill
 
-Unzip `theme-builder-v1.0.0.zip` (or clone the repo) into your agent's skills folder:
+Unzip the downloaded release ZIP (or clone the repo) into your agent's skills folder:
 
 ```bash
 # Project-local skill folder (.agents/skills/theme-builder)
