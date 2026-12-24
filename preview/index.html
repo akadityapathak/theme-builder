@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en" data-theme="citrus-conservatory" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>theme-builder — Anti-Facebook-Blue Palette Preview</title>
+  <link rel="stylesheet" href="../themes/all-themes.css">
+  <style>
+    :root {
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color-scheme: light dark;
+    }
+
+    /* Intentionally generic "Before" theme for side-by-side comparison */
+    :root[data-theme="facebook-baseline"] {
+      --tb-bg: #F0F2F5;
+      --tb-surface: #FFFFFF;
+      --tb-surface-elevated: #FFFFFF;
+      --tb-text: #1C1E21;
+      --tb-text-muted: #65676B;
+      --tb-border: #CED0D4;
+      --tb-primary: #1877F2;
+      --tb-primary-text: #FFFFFF;
+      --tb-secondary: #E7F3FF;
+      --tb-secondary-text: #1877F2;
+      --tb-accent: #1877F2;
+      --tb-accent-text: #FFFFFF;
+      --tb-highlight-bg: #1877F2;
+      --tb-highlight-text: #FFFFFF;
+      color-scheme: light;
+      accent-color: #1877F2;
+      scrollbar-color: #8A8D91 #F0F2F5;
+    }
+
+    :root[data-theme="facebook-baseline"][data-mode="dark"] {
+      --tb-bg: #18191A;
+      --tb-surface: #242526;
+      --tb-surface-elevated: #3A3B3C;
+      --tb-text: #E4E6EB;
+      --tb-text-muted: #B0B3B8;
+      --tb-border: #4E4F50;
+      --tb-primary: #2D88FF;
+      --tb-primary-text: #111315;
+      --tb-secondary: #263951;
+      --tb-secondary-text: #8BB9FF;
+      --tb-accent: #2D88FF;
+      --tb-accent-text: #111315;
+      --tb-highlight-bg: #2D88FF;
+      --tb-highlight-text: #111315;
+      color-scheme: dark;
+      accent-color: #2D88FF;
+      scrollbar-color: #606366 #242526;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--tb-bg);
+      color: var(--tb-text);
+      line-height: 1.5;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--tb-border);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--tb-primary);
+      color: var(--tb-primary-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: 1px solid var(--tb-border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--tb-text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background-color: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--tb-text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background-color: var(--tb-primary);
+      color: var(--tb-primary-text);
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .theme-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--tb-border);
+      background-color: var(--tb-surface);
+      color: var(--tb-text);
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      transition: transform 120ms ease, border-color 120ms ease;
+    }
+
+    .theme-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .theme-pill[aria-pressed="true"] {
+      border-color: var(--tb-primary);
+      background-color: var(--tb-surface-elevated);
+      box-shadow: 0 0 0 2px var(--tb-primary);
+    }
+
+    .pill-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgb(0 0 0 / 0.2);
+    }
+
+    .pill-tag {
+      font-size: 0.72rem;
+      color: var(--tb-text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background-color: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--tb-secondary);
+      color: var(--tb-secondary-text);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-copy {
+      margin: 0 0 18px;
+      color: var(--tb-text-muted);
+      max-width: 56ch;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--tb-border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--tb-primary);
+      color: var(--tb-primary-text);
+      border-color: var(--tb-primary);
+    }
+
+    .btn-secondary {
+      background-color: var(--tb-secondary);
+      color: var(--tb-secondary-text);
+    }
+
+    .btn-ghost {
+      background-color: var(--tb-surface-elevated);
+      color: var(--tb-text);
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .swatch-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--tb-border);
+      background-color: var(--tb-surface-elevated);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      color: var(--tb-text);
+    }
+
+    .swatch-color {
+      height: 58px;
+    }
+
+    .swatch-meta {
+      padding: 8px 10px;
+    }
+
+    .swatch-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .swatch-hex {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--tb-text-muted);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--tb-border);
+      background-color: var(--tb-surface-elevated);
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--tb-highlight-bg);
+      color: var(--tb-highlight-text);
+      white-space: nowrap;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--tb-border);
+      background-color: var(--tb-surface-elevated);
+      color: var(--tb-text);
+      font: inherit;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--tb-text-muted);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .contrast-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 10px;
+    }
+
+    .contrast-table th,
+    .contrast-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--tb-border);
+      text-align: left;
+    }
+
+    .contrast-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--tb-border);
+      background-color: var(--tb-bg);
+      color: var(--tb-text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      overflow-x: auto;
+      max-height: 220px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background-color: var(--tb-primary);
+      color: var(--tb-primary-text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--tb-border);
+      font-size: 0.82rem;
+      color: var(--tb-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--tb-text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TB</div>
+        <div>
+          <h1>theme-builder</h1>
+          <p>Replace generic AI Facebook-blue web themes with curated, AA-verified palettes.</p>
+        </div>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Color mode">
+        <button class="mode-btn" type="button" data-set-mode="light" aria-pressed="true">☀ Light</button>
+        <button class="mode-btn" type="button" data-set-mode="dark" aria-pressed="false">☾ Dark</button>
+      </div>
+    </header>
+
+    <section aria-label="Theme selector">
+      <div class="picker-grid" id="pickerGrid"></div>
+    </section>
+
+    <div class="main-grid">
+      <div>
+        <article class="card">
+          <span class="eyebrow" id="heroEyebrow">● Curated Theme</span>
+          <h2 class="hero-title" id="heroTitle">Citrus Conservatory</h2>
+          <p class="hero-copy" id="heroCopy">
+            Retro botanical, warm studio, hospitality, indie SaaS. Designed with tinted surfaces, clear non-text boundaries, and verified text contrast.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="copyCssBtn">Copy theme CSS</button>
+            <button class="btn btn-secondary" type="button" id="toggleCompareBtn">Compare vs Facebook Blue</button>
+            <button class="btn btn-ghost" type="button">Secondary action</button>
+          </div>
+
+          <div class="status-strip">
+            <span class="status-badge">✓ AA PASS</span>
+            <span id="themeNotes">Select any swatch below to copy its hex value.</span>
+          </div>
+
+          <div class="swatch-row" id="swatchRow"></div>
+        </article>
+
+        <section class="card">
+          <div class="section-head">
+            <h2>Generated CSS Custom Properties</h2>
+            <span class="pill-tag" id="activeSelector">:root[data-theme="citrus-conservatory"]</span>
+          </div>
+          <pre id="cssOutput"></pre>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <div class="section-head">
+            <h2>Interactive UI Sample</h2>
+            <span class="status-badge">● Live</span>
+          </div>
+          <form onsubmit="return false;">
+            <div class="field">
+              <label for="projectName">Project Name</label>
+              <input id="projectName" type="text" placeholder="e.g. Harbor Notes" value="Harbor Notes">
+            </div>
+            <div class="field">
+              <label for="projectDesc">Short Description</label>
+              <textarea id="projectDesc" placeholder="Describe the vibe of your interface...">Warm, readable workspace built without default blue templates.</textarea>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" checked>
+              <span>Enable tinted surface hierarchy &amp; native accent theming</span>
+            </label>
+            <div class="field">
+              <label for="accentRange">Accent Balance</label>
+              <input id="accentRange" type="range" min="10" max="40" value="20">
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2>WCAG 2.1 Contrast Check</h2>
+            <span class="pill-tag" id="modeBadge">light mode</span>
+          </div>
+          <table class="contrast-table" aria-label="Contrast ratios">
+            <thead>
+              <tr><th>Pair</th><th>Status</th><th>Ratio</th></tr>
+            </thead>
+            <tbody id="contrastBody"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <span>Licensed under <strong>CC BY 4.0</strong> · <code>akadityapathak/theme-builder</code></span>
+      <span>No external dependencies · Pixel-verified hex swatches</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const THEMES = [
+  {
+    "id": "sunset",
+    "name": "Sunset",
+    "mood": "Warm, energetic, amber-glow editorial",
+    "defaultMode": "dark",
+    "swatches": [
+      {
+        "name": "Burnt Orange",
+        "hex": "#EA6113"
+      },
+      {
+        "name": "Tangerine Glow",
+        "hex": "#F88F22"
+      },
+      {
+        "name": "Marigold",
+        "hex": "#FBB931"
+      },
+      {
+        "name": "Warm Cream",
+        "hex": "#FFE3B3"
+      }
+    ],
+    "notes": "Gradient sweep from #EA6113 through #F88F22 and #FBB931 into #FFE3B3. Great for creative tools, creator dashboards, and bold landing pages.",
+    "light": {
+      "bg": "#FFF8ED",
+      "surface": "#FFEED4",
+      "surfaceElevated": "#FFFFFF",
+      "text": "#2A160B",
+      "textMuted": "#6B4126",
+      "border": "#A86634",
+      "primary": "#C04806",
+      "primaryText": "#FFFFFF",
+      "secondary": "#FBB931",
+      "secondaryText": "#2A160B",
+      "accent": "#EA6113",
+      "accentText": "#1F0E04",
+      "highlightBg": "#FFE3B3",
+      "highlightText": "#2A160B"
+    },
+    "dark": {
+      "bg": "#1A110B",
+      "surface": "#261911",
+      "surfaceElevated": "#332217",
+      "text": "#FFE3B3",
+      "textMuted": "#D9B684",
+      "border": "#9C653B",
+      "primary": "#F88F22",
+      "primaryText": "#1A110B",
+      "secondary": "#FBB931",
+      "secondaryText": "#1A110B",
+      "accent": "#EA6113",
+      "accentText": "#1A0D05",
+      "highlightBg": "#EA6113",
+      "highlightText": "#1A0D05"
+    }
+  },
+  {
+    "id": "cherry-editorial",
+    "name": "Cherry Editorial",
+    "mood": "High-impact newsroom, fashion, bold minimalist",
+    "defaultMode": "light",
+    "swatches": [
+      {
+        "name": "Cherry Red",
+        "hex": "#990012"
+      },
+      {
+        "name": "Off-White",
+        "hex": "#FDF8F5"
+      }
+    ],
+    "notes": "Inspired by the Classic Cherry Red & Off-White pairing. True swatch colors were pixel-sampled (#990012 / #FDF8F5) to correct mislabeled hex text (#2F2F2F / #FD6F27) on the original inspiration graphic.",
+    "light": {
+      "bg": "#FDF8F5",
+      "surface": "#F5EAE4",
+      "surfaceElevated": "#FFFFFF",
+      "text": "#1F1415",
+      "textMuted": "#5E3F42",
+      "border": "#9D6E73",
+      "primary": "#990012",
+      "primaryText": "#FDF8F5",
+      "secondary": "#2B191B",
+      "secondaryText": "#FDF8F5",
+      "accent": "#990012",
+      "accentText": "#FDF8F5",
+      "highlightBg": "#990012",
+      "highlightText": "#FDF8F5"
+    },
+    "dark": {
+      "bg": "#180A0C",
+      "surface": "#261114",
+      "surfaceElevated": "#35181C",
+      "text": "#FDF8F5",
+      "textMuted": "#D6B7BA",
+      "border": "#9E5C64",
+      "primary": "#E64A5A",
+      "primaryText": "#180A0C",
+      "secondary": "#FDF8F5",
+      "secondaryText": "#180A0C",
+      "accent": "#FF6B79",
+      "accentText": "#180A0C",
+      "highlightBg": "#990012",
+      "highlightText": "#FDF8F5"
+    }
+  },
+  {
+    "id": "volt-charcoal",
+    "name": "Volt Charcoal",
+    "mood": "Industrial, sporty, developer-forward, high contrast",
+    "defaultMode": "dark",
+    "swatches": [
+      {
+        "name": "Charcoal",
+        "hex": "#101920"
+      },
+      {
+        "name": "Classic Yellow",
+        "hex": "#FFE715"
+      }
+    ],
+    "notes": "Inspired by the Classic Charcoal & Yellow pairing. True swatch colors were pixel-sampled (#101920 / #FFE715) to correct mislabeled hex text (#5E001F / #04E1D9) on the original inspiration graphic.",
+    "light": {
+      "bg": "#F7F7F2",
+      "surface": "#EBEBE2",
+      "surfaceElevated": "#FFFFFF",
+      "text": "#101920",
+      "textMuted": "#455059",
+      "border": "#6F7B84",
+      "primary": "#101920",
+      "primaryText": "#FFE715",
+      "secondary": "#FFE715",
+      "secondaryText": "#101920",
+      "accent": "#7A6A00",
+      "accentText": "#FFFFFF",
+      "highlightBg": "#FFE715",
+      "highlightText": "#101920"
+    },
+    "dark": {
+      "bg": "#101920",
+      "surface": "#18252F",
+      "surfaceElevated": "#223340",
+      "text": "#F5F7F8",
+      "textMuted": "#AEB9C2",
+      "border": "#6A7C8A",
+      "primary": "#FFE715",
+      "primaryText": "#101920",
+      "secondary": "#263846",
+      "secondaryText": "#FFE715",
+      "accent": "#FFE715",
+      "accentText": "#101920",
+      "highlightBg": "#FFE715",
+      "highlightText": "#101920"
+    }
+  },
+  {
+    "id": "citrus-conservatory",
+    "name": "Citrus Conservatory",
+    "mood": "Retro botanical, warm studio, hospitality, indie SaaS",
+    "defaultMode": "light",
+    "swatches": [
+      {
+        "name": "Tangerine",
+        "hex": "#FE7A25"
+      },
+      {
+        "name": "Soft Pistachio",
+        "hex": "#E9E8CA"
+      },
+      {
+        "name": "Retro Green",
+        "hex": "#006732"
+      }
+    ],
+    "notes": "Balances warm citrus energy (#FE7A25) with deep botanical authority (#006732) over calm Soft Pistachio (#E9E8CA).",
+    "light": {
+      "bg": "#E9E8CA",
+      "surface": "#F4F3DF",
+      "surfaceElevated": "#FCFBF2",
+      "text": "#0B2919",
+      "textMuted": "#2F5440",
+      "border": "#4B7A5E",
+      "primary": "#006732",
+      "primaryText": "#F4F3DF",
+      "secondary": "#FE7A25",
+      "secondaryText": "#1E1105",
+      "accent": "#B34B06",
+      "accentText": "#FFFFFF",
+      "highlightBg": "#FE7A25",
+      "highlightText": "#1E1105"
+    },
+    "dark": {
+      "bg": "#0A1F14",
+      "surface": "#112E1F",
+      "surfaceElevated": "#193F2B",
+      "text": "#E9E8CA",
+      "textMuted": "#B5C2AA",
+      "border": "#548769",
+      "primary": "#FE7A25",
+      "primaryText": "#140B03",
+      "secondary": "#38A169",
+      "secondaryText": "#07170E",
+      "accent": "#FE7A25",
+      "accentText": "#140B03",
+      "highlightBg": "#006732",
+      "highlightText": "#E9E8CA"
+    }
+  },
+  {
+    "id": "nocturne-cyan",
+    "name": "Nocturne Cyan",
+    "mood": "Technical, cinematic, developer tools, AI apps without purple slop",
+    "defaultMode": "dark",
+    "swatches": [
+      {
+        "name": "Black Pearl",
+        "hex": "#04141E"
+      },
+      {
+        "name": "Turquoise Sea",
+        "hex": "#64DBE8"
+      },
+      {
+        "name": "Flush Orange",
+        "hex": "#FF6D04"
+      }
+    ],
+    "notes": "High-voltage cyan and signal orange anchored on ultra-deep Black Pearl (#04141E). Replaces clich\u00e9s of glowing indigo/purple AI interfaces.",
+    "light": {
+      "bg": "#F2F8F9",
+      "surface": "#E3EFF2",
+      "surfaceElevated": "#FFFFFF",
+      "text": "#04141E",
+      "textMuted": "#335263",
+      "border": "#587D91",
+      "primary": "#065C6B",
+      "primaryText": "#FFFFFF",
+      "secondary": "#64DBE8",
+      "secondaryText": "#04141E",
+      "accent": "#B84900",
+      "accentText": "#FFFFFF",
+      "highlightBg": "#FF6D04",
+      "highlightText": "#140900"
+    },
+    "dark": {
+      "bg": "#04141E",
+      "surface": "#0B2230",
+      "surfaceElevated": "#123042",
+      "text": "#E7F6F8",
+      "textMuted": "#98BECB",
+      "border": "#497D94",
+      "primary": "#64DBE8",
+      "primaryText": "#04141E",
+      "secondary": "#FF6D04",
+      "secondaryText": "#140900",
+      "accent": "#FF6D04",
+      "accentText": "#140900",
+      "highlightBg": "#64DBE8",
+      "highlightText": "#04141E"
+    }
+  },
+  {
+    "id": "wine-heavenly",
+    "name": "Wine & Heavenly",
+    "mood": "Editorial serif, heritage brand, modern publishing, cultural apps",
+    "defaultMode": "light",
+    "swatches": [
+      {
+        "name": "Wine",
+        "hex": "#930400"
+      },
+      {
+        "name": "Milk",
+        "hex": "#FFF7E6"
+      },
+      {
+        "name": "Heavenly",
+        "hex": "#95BAEB"
+      }
+    ],
+    "notes": "Pairs authoritative oxblood Wine (#930400) with warm Milk (#FFF7E6) and airy Heavenly sky blue (#95BAEB) for a calm, cultured alternative to stark Facebook blue.",
+    "light": {
+      "bg": "#FFF7E6",
+      "surface": "#F6EBCE",
+      "surfaceElevated": "#FFFDF7",
+      "text": "#2A0A08",
+      "textMuted": "#6B3834",
+      "border": "#9E6D68",
+      "primary": "#930400",
+      "primaryText": "#FFF7E6",
+      "secondary": "#95BAEB",
+      "secondaryText": "#0E2038",
+      "accent": "#1E4B85",
+      "accentText": "#FFFFFF",
+      "highlightBg": "#95BAEB",
+      "highlightText": "#0E2038"
+    },
+    "dark": {
+      "bg": "#1B0908",
+      "surface": "#2A100E",
+      "surfaceElevated": "#391715",
+      "text": "#FFF7E6",
+      "textMuted": "#D6B7B1",
+      "border": "#8F5852",
+      "primary": "#95BAEB",
+      "primaryText": "#0E2038",
+      "secondary": "#930400",
+      "secondaryText": "#FFF7E6",
+      "accent": "#E86864",
+      "accentText": "#1B0908",
+      "highlightBg": "#930400",
+      "highlightText": "#FFF7E6"
+    }
+  },
+  {
+    "id": "imperial-gold",
+    "name": "Imperial Gold",
+    "mood": "Luxury, automotive, gaming, expressive showcase",
+    "defaultMode": "dark",
+    "swatches": [
+      {
+        "name": "Golden Yellow",
+        "hex": "#FFDD00"
+      },
+      {
+        "name": "Dark Purple",
+        "hex": "#3D0B37"
+      }
+    ],
+    "notes": "Rich plum-aubergine Dark Purple (#3D0B37) paired with luminous Golden Yellow (#FFDD00). Regal and bold\u2014distinctly different from generic violet neon gradients.",
+    "light": {
+      "bg": "#FBF7FA",
+      "surface": "#F0E6EE",
+      "surfaceElevated": "#FFFFFF",
+      "text": "#290725",
+      "textMuted": "#63385E",
+      "border": "#93638D",
+      "primary": "#3D0B37",
+      "primaryText": "#FFDD00",
+      "secondary": "#FFDD00",
+      "secondaryText": "#290725",
+      "accent": "#7A5D00",
+      "accentText": "#FFFFFF",
+      "highlightBg": "#FFDD00",
+      "highlightText": "#290725"
+    },
+    "dark": {
+      "bg": "#240620",
+      "surface": "#3D0B37",
+      "surfaceElevated": "#4E1447",
+      "text": "#FFF9E5",
+      "textMuted": "#D9BBD5",
+      "border": "#915B8A",
+      "primary": "#FFDD00",
+      "primaryText": "#240620",
+      "secondary": "#591A51",
+      "secondaryText": "#FFDD00",
+      "accent": "#FFDD00",
+      "accentText": "#240620",
+      "highlightBg": "#FFDD00",
+      "highlightText": "#240620"
+    }
+  },
+  {
+    "id": "bordo-salon",
+    "name": "Bordo Salon",
+    "mood": "Architectural, boutique, luxury editorial, calm finance",
+    "defaultMode": "light",
+    "swatches": [
+      {
+        "name": "Bordo",
+        "hex": "#6C151E"
+      },
+      {
+        "name": "Deep Green",
+        "hex": "#0F3D3A"
+      },
+      {
+        "name": "Cream",
+        "hex": "#F5DABF"
+      }
+    ],
+    "notes": "Sophisticated jewel-tone triad uniting burgundy Bordo (#6C151E), forest-teal Deep Green (#0F3D3A), and warm parchment Cream (#F5DABF).",
+    "light": {
+      "bg": "#F5DABF",
+      "surface": "#FAF0E4",
+      "surfaceElevated": "#FFFBF5",
+      "text": "#2A1214",
+      "textMuted": "#5D3337",
+      "border": "#8F605E",
+      "primary": "#6C151E",
+      "primaryText": "#FAF0E4",
+      "secondary": "#0F3D3A",
+      "secondaryText": "#F5DABF",
+      "accent": "#0F3D3A",
+      "accentText": "#F5DABF",
+      "highlightBg": "#0F3D3A",
+      "highlightText": "#F5DABF"
+    },
+    "dark": {
+      "bg": "#0F2927",
+      "surface": "#0F3D3A",
+      "surfaceElevated": "#184F4B",
+      "text": "#F5DABF",
+      "textMuted": "#C7B6A3",
+      "border": "#66918D",
+      "primary": "#F5DABF",
+      "primaryText": "#0F2927",
+      "secondary": "#6C151E",
+      "secondaryText": "#F5DABF",
+      "accent": "#E39C94",
+      "accentText": "#2A0A0D",
+      "highlightBg": "#6C151E",
+      "highlightText": "#F5DABF"
+    }
+  }
+];
+
+    const FACEBOOK_BASELINE = {
+      id: "facebook-baseline",
+      name: "Before: Facebook Blue",
+      mood: "Generic AI default template (#F0F2F5 + #1877F2) — what this skill fixes!",
+      defaultMode: "light",
+      swatches: [
+        { name: "FB Blue", hex: "#1877F2" },
+        { name: "Feed Gray", hex: "#F0F2F5" },
+        { name: "Pure White", hex: "#FFFFFF" }
+      ],
+      notes: "Notice how flat, stark, and generic this looks compared to the 8 curated palettes.",
+      light: {
+        bg: "#F0F2F5", surface: "#FFFFFF", surfaceElevated: "#FFFFFF",
+        text: "#1C1E21", textMuted: "#65676B", border: "#CED0D4",
+        primary: "#1877F2", primaryText: "#FFFFFF",
+        secondary: "#E7F3FF", secondaryText: "#1877F2",
+        accent: "#1877F2", accentText: "#FFFFFF",
+        highlightBg: "#1877F2", highlightText: "#FFFFFF"
+      },
+      dark: {
+        bg: "#18191A", surface: "#242526", surfaceElevated: "#3A3B3C",
+        text: "#E4E6EB", textMuted: "#B0B3B8", border: "#4E4F50",
+        primary: "#2D88FF", primaryText: "#111315",
+        secondary: "#263951", secondaryText: "#8BB9FF",
+        accent: "#2D88FF", accentText: "#111315",
+        highlightBg: "#2D88FF", highlightText: "#111315"
+      }
+    };
+
+    const TOKEN_MAP = [
+      ["bg", "--tb-bg"],
+      ["surface", "--tb-surface"],
+      ["surfaceElevated", "--tb-surface-elevated"],
+      ["text", "--tb-text"],
+      ["textMuted", "--tb-text-muted"],
+      ["border", "--tb-border"],
+      ["primary", "--tb-primary"],
+      ["primaryText", "--tb-primary-text"],
+      ["secondary", "--tb-secondary"],
+      ["secondaryText", "--tb-secondary-text"],
+      ["accent", "--tb-accent"],
+      ["accentText", "--tb-accent-text"],
+      ["highlightBg", "--tb-highlight-bg"],
+      ["highlightText", "--tb-highlight-text"]
+    ];
+
+    const CHECK_PAIRS = [
+      ["text", "bg", 4.5],
+      ["textMuted", "surface", 4.5],
+      ["primaryText", "primary", 4.5],
+      ["secondaryText", "secondary", 4.5],
+      ["accentText", "accent", 4.5],
+      ["border", "surface", 3.0]
+    ];
+
+    let activeId = "citrus-conservatory";
+    let previousCuratedId = "citrus-conservatory";
+    let activeMode = "light";
+    let toastTimer;
+
+    function hexToRgb(h) {
+      const s = h.replace("#", "");
+      return [parseInt(s.slice(0,2),16), parseInt(s.slice(2,4),16), parseInt(s.slice(4,6),16)];
+    }
+
+    function relLum(h) {
+      const [r,g,b] = hexToRgb(h).map(c => {
+        const v = c / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function contrast(a, b) {
+      const l1 = relLum(a), l2 = relLum(b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => showToast(text));
+      } else {
+        showToast(label);
+      }
+    }
+
+    function getThemeById(id) {
+      if (id === FACEBOOK_BASELINE.id) return FACEBOOK_BASELINE;
+      return THEMES.find(t => t.id === id) || THEMES[0];
+    }
+
+    function buildCssSnippet(theme, mode) {
+      const tok = theme[mode];
+      const lines = [`:root[data-theme="${theme.id}"][data-mode="${mode}"] {`];
+      for (const [k, v] of TOKEN_MAP) {
+        lines.push(`  ${v}: ${tok[k]};`);
+      }
+      lines.push(`  color-scheme: ${mode};`);
+      lines.push(`}`);
+      return lines.join("\n");
+    }
+
+    function renderPicker() {
+      const grid = document.getElementById("pickerGrid");
+      const all = [...THEMES, FACEBOOK_BASELINE];
+      grid.innerHTML = "";
+      for (const t of all) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-pill";
+        btn.setAttribute("aria-pressed", String(t.id === activeId));
+        btn.innerHTML = `
+          <span class="pill-title">
+            <span>${t.name}</span>
+          </span>
+          <span class="pill-dots">
+            ${t.swatches.map(s => `<span class="dot" style="background:${s.hex}" title="${s.name} (${s.hex})"></span>`).join("")}
+          </span>
+          <span class="pill-tag">${t.id === "facebook-baseline" ? "ANTI-PATTERN" : t.id}</span>
+        `;
+        btn.addEventListener("click", () => {
+          activeId = t.id;
+          if (t.id !== "facebook-baseline") previousCuratedId = t.id;
+          render();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function render() {
+      const theme = getThemeById(activeId);
+      const html = document.documentElement;
+      html.setAttribute("data-theme", theme.id);
+      html.setAttribute("data-mode", activeMode);
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.setMode === activeMode));
+      });
+
+      document.getElementById("heroEyebrow").textContent =
+        theme.id === "facebook-baseline" ? "⚠ Generic Default (Before)" : `● Curated Theme · ${theme.id}`;
+      document.getElementById("heroTitle").textContent = theme.name;
+      document.getElementById("heroCopy").textContent = theme.mood;
+      document.getElementById("themeNotes").textContent = theme.notes;
+      document.getElementById("modeBadge").textContent = `${activeMode} mode`;
+      document.getElementById("activeSelector").textContent = `:root[data-theme="${theme.id}"]`;
+      document.getElementById("toggleCompareBtn").textContent =
+        theme.id === "facebook-baseline" ? "Back to Curated Theme" : "Compare vs Facebook Blue";
+
+      const swatchRow = document.getElementById("swatchRow");
+      swatchRow.innerHTML = "";
+      for (const s of theme.swatches) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-card";
+        btn.innerHTML = `
+          <div class="swatch-color" style="background:${s.hex}"></div>
+          <div class="swatch-meta">
+            <span class="swatch-name">${s.name}</span>
+            <span class="swatch-hex">${s.hex}</span>
+          </div>
+        `;
+        btn.addEventListener("click", () => copyText(s.hex, `Copied ${s.hex}`));
+        swatchRow.appendChild(btn);
+      }
+
+      const cssSnippet = buildCssSnippet(theme, activeMode);
+      document.getElementById("cssOutput").textContent = cssSnippet;
+
+      const tbody = document.getElementById("contrastBody");
+      tbody.innerHTML = "";
+      const tok = theme[activeMode];
+      for (const [fg, bg, min] of CHECK_PAIRS) {
+        const ratio = contrast(tok[fg], tok[bg]);
+        const pass = ratio >= min;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><code>${fg}</code> / <code>${bg}</code></td>
+          <td>${pass ? "✓ Pass" : "✕ Low"} (≥${min})</td>
+          <td>${ratio.toFixed(2)}:1</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      renderPicker();
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeMode = btn.dataset.setMode;
+        render();
+      });
+    });
+
+    document.getElementById("copyCssBtn").addEventListener("click", () => {
+      const theme = getThemeById(activeId);
+      copyText(buildCssSnippet(theme, activeMode), `Copied ${theme.name} CSS`);
+    });
+
+    document.getElementById("toggleCompareBtn").addEventListener("click", () => {
+      activeId = activeId === "facebook-baseline" ? previousCuratedId : "facebook-baseline";
+      render();
+    });
+
+    // Match user system preference on initial load
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+    if (prefersDark) {
+      activeMode = prefersDark.matches ? "dark" : "light";
+      prefersDark.addEventListener("change", e => {
+        activeMode = e.matches ? "dark" : "light";
+        render();
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

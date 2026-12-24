@@ -1,0 +1,422 @@
+{
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "themes": [
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "mood": "Warm, energetic, amber-glow editorial",
+      "defaultMode": "dark",
+      "swatches": [
+        {
+          "name": "Burnt Orange",
+          "hex": "#EA6113"
+        },
+        {
+          "name": "Tangerine Glow",
+          "hex": "#F88F22"
+        },
+        {
+          "name": "Marigold",
+          "hex": "#FBB931"
+        },
+        {
+          "name": "Warm Cream",
+          "hex": "#FFE3B3"
+        }
+      ],
+      "notes": "Gradient sweep from #EA6113 through #F88F22 and #FBB931 into #FFE3B3. Great for creative tools, creator dashboards, and bold landing pages.",
+      "light": {
+        "bg": "#FFF8ED",
+        "surface": "#FFEED4",
+        "surfaceElevated": "#FFFFFF",
+        "text": "#2A160B",
+        "textMuted": "#6B4126",
+        "border": "#A86634",
+        "primary": "#C04806",
+        "primaryText": "#FFFFFF",
+        "secondary": "#FBB931",
+        "secondaryText": "#2A160B",
+        "accent": "#EA6113",
+        "accentText": "#1F0E04",
+        "highlightBg": "#FFE3B3",
+        "highlightText": "#2A160B"
+      },
+      "dark": {
+        "bg": "#1A110B",
+        "surface": "#261911",
+        "surfaceElevated": "#332217",
+        "text": "#FFE3B3",
+        "textMuted": "#D9B684",
+        "border": "#9C653B",
+        "primary": "#F88F22",
+        "primaryText": "#1A110B",
+        "secondary": "#FBB931",
+        "secondaryText": "#1A110B",
+        "accent": "#EA6113",
+        "accentText": "#1A0D05",
+        "highlightBg": "#EA6113",
+        "highlightText": "#1A0D05"
+      }
+    },
+    {
+      "id": "cherry-editorial",
+      "name": "Cherry Editorial",
+      "mood": "High-impact newsroom, fashion, bold minimalist",
+      "defaultMode": "light",
+      "swatches": [
+        {
+          "name": "Cherry Red",
+          "hex": "#990012"
+        },
+        {
+          "name": "Off-White",
+          "hex": "#FDF8F5"
+        }
+      ],
+      "notes": "Inspired by the Classic Cherry Red & Off-White pairing. True swatch colors were pixel-sampled (#990012 / #FDF8F5) to correct mislabeled hex text (#2F2F2F / #FD6F27) on the original inspiration graphic.",
+      "light": {
+        "bg": "#FDF8F5",
+        "surface": "#F5EAE4",
+        "surfaceElevated": "#FFFFFF",
+        "text": "#1F1415",
+        "textMuted": "#5E3F42",
+        "border": "#9D6E73",
+        "primary": "#990012",
+        "primaryText": "#FDF8F5",
+        "secondary": "#2B191B",
+        "secondaryText": "#FDF8F5",
+        "accent": "#990012",
+        "accentText": "#FDF8F5",
+        "highlightBg": "#990012",
+        "highlightText": "#FDF8F5"
+      },
+      "dark": {
+        "bg": "#180A0C",
+        "surface": "#261114",
+        "surfaceElevated": "#35181C",
+        "text": "#FDF8F5",
+        "textMuted": "#D6B7BA",
+        "border": "#9E5C64",
+        "primary": "#E64A5A",
+        "primaryText": "#180A0C",
+        "secondary": "#FDF8F5",
+        "secondaryText": "#180A0C",
+        "accent": "#FF6B79",
+        "accentText": "#180A0C",
+        "highlightBg": "#990012",
+        "highlightText": "#FDF8F5"
+      }
+    },
+    {
+      "id": "volt-charcoal",
+      "name": "Volt Charcoal",
+      "mood": "Industrial, sporty, developer-forward, high contrast",
+      "defaultMode": "dark",
+      "swatches": [
+        {
+          "name": "Charcoal",
+          "hex": "#101920"
+        },
+        {
+          "name": "Classic Yellow",
+          "hex": "#FFE715"
+        }
+      ],
+      "notes": "Inspired by the Classic Charcoal & Yellow pairing. True swatch colors were pixel-sampled (#101920 / #FFE715) to correct mislabeled hex text (#5E001F / #04E1D9) on the original inspiration graphic.",
+      "light": {
+        "bg": "#F7F7F2",
+        "surface": "#EBEBE2",
+        "surfaceElevated": "#FFFFFF",
+        "text": "#101920",
+        "textMuted": "#455059",
+        "border": "#6F7B84",
+        "primary": "#101920",
+        "primaryText": "#FFE715",
+        "secondary": "#FFE715",
+        "secondaryText": "#101920",
+        "accent": "#7A6A00",
+        "accentText": "#FFFFFF",
+        "highlightBg": "#FFE715",
+        "highlightText": "#101920"
+      },
+      "dark": {
+        "bg": "#101920",
+        "surface": "#18252F",
+        "surfaceElevated": "#223340",
+        "text": "#F5F7F8",
+        "textMuted": "#AEB9C2",
+        "border": "#6A7C8A",
+        "primary": "#FFE715",
+        "primaryText": "#101920",
+        "secondary": "#263846",
+        "secondaryText": "#FFE715",
+        "accent": "#FFE715",
+        "accentText": "#101920",
+        "highlightBg": "#FFE715",
+        "highlightText": "#101920"
+      }
+    },
+    {
+      "id": "citrus-conservatory",
+      "name": "Citrus Conservatory",
+      "mood": "Retro botanical, warm studio, hospitality, indie SaaS",
+      "defaultMode": "light",
+      "swatches": [
+        {
+          "name": "Tangerine",
+          "hex": "#FE7A25"
+        },
+        {
+          "name": "Soft Pistachio",
+          "hex": "#E9E8CA"
+        },
+        {
+          "name": "Retro Green",
+          "hex": "#006732"
+        }
+      ],
+      "notes": "Balances warm citrus energy (#FE7A25) with deep botanical authority (#006732) over calm Soft Pistachio (#E9E8CA).",
+      "light": {
+        "bg": "#E9E8CA",
+        "surface": "#F4F3DF",
+        "surfaceElevated": "#FCFBF2",
+        "text": "#0B2919",
+        "textMuted": "#2F5440",
+        "border": "#4B7A5E",
+        "primary": "#006732",
+        "primaryText": "#F4F3DF",
+        "secondary": "#FE7A25",
+        "secondaryText": "#1E1105",
+        "accent": "#B34B06",
+        "accentText": "#FFFFFF",
+        "highlightBg": "#FE7A25",
+        "highlightText": "#1E1105"
+      },
+      "dark": {
+        "bg": "#0A1F14",
+        "surface": "#112E1F",
+        "surfaceElevated": "#193F2B",
+        "text": "#E9E8CA",
+        "textMuted": "#B5C2AA",
+        "border": "#548769",
+        "primary": "#FE7A25",
+        "primaryText": "#140B03",
+        "secondary": "#38A169",
+        "secondaryText": "#07170E",
+        "accent": "#FE7A25",
+        "accentText": "#140B03",
+        "highlightBg": "#006732",
+        "highlightText": "#E9E8CA"
+      }
+    },
+    {
+      "id": "nocturne-cyan",
+      "name": "Nocturne Cyan",
+      "mood": "Technical, cinematic, developer tools, AI apps without purple slop",
+      "defaultMode": "dark",
+      "swatches": [
+        {
+          "name": "Black Pearl",
+          "hex": "#04141E"
+        },
+        {
+          "name": "Turquoise Sea",
+          "hex": "#64DBE8"
+        },
+        {
+          "name": "Flush Orange",
+          "hex": "#FF6D04"
+        }
+      ],
+      "notes": "High-voltage cyan and signal orange anchored on ultra-deep Black Pearl (#04141E). Replaces clich\u00e9s of glowing indigo/purple AI interfaces.",
+      "light": {
+        "bg": "#F2F8F9",
+        "surface": "#E3EFF2",
+        "surfaceElevated": "#FFFFFF",
+        "text": "#04141E",
+        "textMuted": "#335263",
+        "border": "#587D91",
+        "primary": "#065C6B",
+        "primaryText": "#FFFFFF",
+        "secondary": "#64DBE8",
+        "secondaryText": "#04141E",
+        "accent": "#B84900",
+        "accentText": "#FFFFFF",
+        "highlightBg": "#FF6D04",
+        "highlightText": "#140900"
+      },
+      "dark": {
+        "bg": "#04141E",
+        "surface": "#0B2230",
+        "surfaceElevated": "#123042",
+        "text": "#E7F6F8",
+        "textMuted": "#98BECB",
+        "border": "#497D94",
+        "primary": "#64DBE8",
+        "primaryText": "#04141E",
+        "secondary": "#FF6D04",
+        "secondaryText": "#140900",
+        "accent": "#FF6D04",
+        "accentText": "#140900",
+        "highlightBg": "#64DBE8",
+        "highlightText": "#04141E"
+      }
+    },
+    {
+      "id": "wine-heavenly",
+      "name": "Wine & Heavenly",
+      "mood": "Editorial serif, heritage brand, modern publishing, cultural apps",
+      "defaultMode": "light",
+      "swatches": [
+        {
+          "name": "Wine",
+          "hex": "#930400"
+        },
+        {
+          "name": "Milk",
+          "hex": "#FFF7E6"
+        },
+        {
+          "name": "Heavenly",
+          "hex": "#95BAEB"
+        }
+      ],
+      "notes": "Pairs authoritative oxblood Wine (#930400) with warm Milk (#FFF7E6) and airy Heavenly sky blue (#95BAEB) for a calm, cultured alternative to stark Facebook blue.",
+      "light": {
+        "bg": "#FFF7E6",
+        "surface": "#F6EBCE",
+        "surfaceElevated": "#FFFDF7",
+        "text": "#2A0A08",
+        "textMuted": "#6B3834",
+        "border": "#9E6D68",
+        "primary": "#930400",
+        "primaryText": "#FFF7E6",
+        "secondary": "#95BAEB",
+        "secondaryText": "#0E2038",
+        "accent": "#1E4B85",
+        "accentText": "#FFFFFF",
+        "highlightBg": "#95BAEB",
+        "highlightText": "#0E2038"
+      },
+      "dark": {
+        "bg": "#1B0908",
+        "surface": "#2A100E",
+        "surfaceElevated": "#391715",
+        "text": "#FFF7E6",
+        "textMuted": "#D6B7B1",
+        "border": "#8F5852",
+        "primary": "#95BAEB",
+        "primaryText": "#0E2038",
+        "secondary": "#930400",
+        "secondaryText": "#FFF7E6",
+        "accent": "#E86864",
+        "accentText": "#1B0908",
+        "highlightBg": "#930400",
+        "highlightText": "#FFF7E6"
+      }
+    },
+    {
+      "id": "imperial-gold",
+      "name": "Imperial Gold",
+      "mood": "Luxury, automotive, gaming, expressive showcase",
+      "defaultMode": "dark",
+      "swatches": [
+        {
+          "name": "Golden Yellow",
+          "hex": "#FFDD00"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#3D0B37"
+        }
+      ],
+      "notes": "Rich plum-aubergine Dark Purple (#3D0B37) paired with luminous Golden Yellow (#FFDD00). Regal and bold\u2014distinctly different from generic violet neon gradients.",
+      "light": {
+        "bg": "#FBF7FA",
+        "surface": "#F0E6EE",
+        "surfaceElevated": "#FFFFFF",
+        "text": "#290725",
+        "textMuted": "#63385E",
+        "border": "#93638D",
+        "primary": "#3D0B37",
+        "primaryText": "#FFDD00",
+        "secondary": "#FFDD00",
+        "secondaryText": "#290725",
+        "accent": "#7A5D00",
+        "accentText": "#FFFFFF",
+        "highlightBg": "#FFDD00",
+        "highlightText": "#290725"
+      },
+      "dark": {
+        "bg": "#240620",
+        "surface": "#3D0B37",
+        "surfaceElevated": "#4E1447",
+        "text": "#FFF9E5",
+        "textMuted": "#D9BBD5",
+        "border": "#915B8A",
+        "primary": "#FFDD00",
+        "primaryText": "#240620",
+        "secondary": "#591A51",
+        "secondaryText": "#FFDD00",
+        "accent": "#FFDD00",
+        "accentText": "#240620",
+        "highlightBg": "#FFDD00",
+        "highlightText": "#240620"
+      }
+    },
+    {
+      "id": "bordo-salon",
+      "name": "Bordo Salon",
+      "mood": "Architectural, boutique, luxury editorial, calm finance",
+      "defaultMode": "light",
+      "swatches": [
+        {
+          "name": "Bordo",
+          "hex": "#6C151E"
+        },
+        {
+          "name": "Deep Green",
+          "hex": "#0F3D3A"
+        },
+        {
+          "name": "Cream",
+          "hex": "#F5DABF"
+        }
+      ],
+      "notes": "Sophisticated jewel-tone triad uniting burgundy Bordo (#6C151E), forest-teal Deep Green (#0F3D3A), and warm parchment Cream (#F5DABF).",
+      "light": {
+        "bg": "#F5DABF",
+        "surface": "#FAF0E4",
+        "surfaceElevated": "#FFFBF5",
+        "text": "#2A1214",
+        "textMuted": "#5D3337",
+        "border": "#8F605E",
+        "primary": "#6C151E",
+        "primaryText": "#FAF0E4",
+        "secondary": "#0F3D3A",
+        "secondaryText": "#F5DABF",
+        "accent": "#0F3D3A",
+        "accentText": "#F5DABF",
+        "highlightBg": "#0F3D3A",
+        "highlightText": "#F5DABF"
+      },
+      "dark": {
+        "bg": "#0F2927",
+        "surface": "#0F3D3A",
+        "surfaceElevated": "#184F4B",
+        "text": "#F5DABF",
+        "textMuted": "#C7B6A3",
+        "border": "#66918D",
+        "primary": "#F5DABF",
+        "primaryText": "#0F2927",
+        "secondary": "#6C151E",
+        "secondaryText": "#F5DABF",
+        "accent": "#E39C94",
+        "accentText": "#2A0A0D",
+        "highlightBg": "#6C151E",
+        "highlightText": "#F5DABF"
+      }
+    }
+  ]
+}

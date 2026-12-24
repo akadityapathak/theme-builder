@@ -1,0 +1,158 @@
+/* Theme: Imperial Gold — Luxury, automotive, gaming, expressive showcase */
+/* License: CC BY 4.0 | Swatches: #FFDD00, #3D0B37 */
+:root {
+  --tb-bg-light: #FBF7FA;
+  --tb-surface-light: #F0E6EE;
+  --tb-surface-elevated-light: #FFFFFF;
+  --tb-text-light: #290725;
+  --tb-text-muted-light: #63385E;
+  --tb-border-light: #93638D;
+  --tb-primary-light: #3D0B37;
+  --tb-primary-text-light: #FFDD00;
+  --tb-secondary-light: #FFDD00;
+  --tb-secondary-text-light: #290725;
+  --tb-accent-light: #7A5D00;
+  --tb-accent-text-light: #FFFFFF;
+  --tb-highlight-bg-light: #FFDD00;
+  --tb-highlight-text-light: #290725;
+  --tb-bg-dark: #240620;
+  --tb-surface-dark: #3D0B37;
+  --tb-surface-elevated-dark: #4E1447;
+  --tb-text-dark: #FFF9E5;
+  --tb-text-muted-dark: #D9BBD5;
+  --tb-border-dark: #915B8A;
+  --tb-primary-dark: #FFDD00;
+  --tb-primary-text-dark: #240620;
+  --tb-secondary-dark: #591A51;
+  --tb-secondary-text-dark: #FFDD00;
+  --tb-accent-dark: #FFDD00;
+  --tb-accent-text-dark: #240620;
+  --tb-highlight-bg-dark: #FFDD00;
+  --tb-highlight-text-dark: #240620;
+
+  /* Static fallback matching preferred mode (dark) */
+  --tb-bg: var(--tb-bg-dark);
+  --tb-surface: var(--tb-surface-dark);
+  --tb-surface-elevated: var(--tb-surface-elevated-dark);
+  --tb-text: var(--tb-text-dark);
+  --tb-text-muted: var(--tb-text-muted-dark);
+  --tb-border: var(--tb-border-dark);
+  --tb-primary: var(--tb-primary-dark);
+  --tb-primary-text: var(--tb-primary-text-dark);
+  --tb-secondary: var(--tb-secondary-dark);
+  --tb-secondary-text: var(--tb-secondary-text-dark);
+  --tb-accent: var(--tb-accent-dark);
+  --tb-accent-text: var(--tb-accent-text-dark);
+  --tb-highlight-bg: var(--tb-highlight-bg-dark);
+  --tb-highlight-text: var(--tb-highlight-text-dark);
+
+  /* Native UI adaptation */
+  color-scheme: light dark;
+  accent-color: var(--tb-primary);
+  scrollbar-color: var(--tb-border) var(--tb-surface);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode]) {
+    --tb-bg: var(--tb-bg-light);
+    --tb-surface: var(--tb-surface-light);
+    --tb-surface-elevated: var(--tb-surface-elevated-light);
+    --tb-text: var(--tb-text-light);
+    --tb-text-muted: var(--tb-text-muted-light);
+    --tb-border: var(--tb-border-light);
+    --tb-primary: var(--tb-primary-light);
+    --tb-primary-text: var(--tb-primary-text-light);
+    --tb-secondary: var(--tb-secondary-light);
+    --tb-secondary-text: var(--tb-secondary-text-light);
+    --tb-accent: var(--tb-accent-light);
+    --tb-accent-text: var(--tb-accent-text-light);
+    --tb-highlight-bg: var(--tb-highlight-bg-light);
+    --tb-highlight-text: var(--tb-highlight-text-light);
+  }
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+  --tb-bg: var(--tb-bg-light);
+  --tb-surface: var(--tb-surface-light);
+  --tb-surface-elevated: var(--tb-surface-elevated-light);
+  --tb-text: var(--tb-text-light);
+  --tb-text-muted: var(--tb-text-muted-light);
+  --tb-border: var(--tb-border-light);
+  --tb-primary: var(--tb-primary-light);
+  --tb-primary-text: var(--tb-primary-text-light);
+  --tb-secondary: var(--tb-secondary-light);
+  --tb-secondary-text: var(--tb-secondary-text-light);
+  --tb-accent: var(--tb-accent-light);
+  --tb-accent-text: var(--tb-accent-text-light);
+  --tb-highlight-bg: var(--tb-highlight-bg-light);
+  --tb-highlight-text: var(--tb-highlight-text-light);
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --tb-bg: var(--tb-bg-dark);
+  --tb-surface: var(--tb-surface-dark);
+  --tb-surface-elevated: var(--tb-surface-elevated-dark);
+  --tb-text: var(--tb-text-dark);
+  --tb-text-muted: var(--tb-text-muted-dark);
+  --tb-border: var(--tb-border-dark);
+  --tb-primary: var(--tb-primary-dark);
+  --tb-primary-text: var(--tb-primary-text-dark);
+  --tb-secondary: var(--tb-secondary-dark);
+  --tb-secondary-text: var(--tb-secondary-text-dark);
+  --tb-accent: var(--tb-accent-dark);
+  --tb-accent-text: var(--tb-accent-text-dark);
+  --tb-highlight-bg: var(--tb-highlight-bg-dark);
+  --tb-highlight-text: var(--tb-highlight-text-dark);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --tb-bg: light-dark(var(--tb-bg-light), var(--tb-bg-dark));
+    --tb-surface: light-dark(var(--tb-surface-light), var(--tb-surface-dark));
+    --tb-surface-elevated: light-dark(var(--tb-surface-elevated-light), var(--tb-surface-elevated-dark));
+    --tb-text: light-dark(var(--tb-text-light), var(--tb-text-dark));
+    --tb-text-muted: light-dark(var(--tb-text-muted-light), var(--tb-text-muted-dark));
+    --tb-border: light-dark(var(--tb-border-light), var(--tb-border-dark));
+    --tb-primary: light-dark(var(--tb-primary-light), var(--tb-primary-dark));
+    --tb-primary-text: light-dark(var(--tb-primary-text-light), var(--tb-primary-text-dark));
+    --tb-secondary: light-dark(var(--tb-secondary-light), var(--tb-secondary-dark));
+    --tb-secondary-text: light-dark(var(--tb-secondary-text-light), var(--tb-secondary-text-dark));
+    --tb-accent: light-dark(var(--tb-accent-light), var(--tb-accent-dark));
+    --tb-accent-text: light-dark(var(--tb-accent-text-light), var(--tb-accent-text-dark));
+    --tb-highlight-bg: light-dark(var(--tb-highlight-bg-light), var(--tb-highlight-bg-dark));
+    --tb-highlight-text: light-dark(var(--tb-highlight-text-light), var(--tb-highlight-text-dark));
+  }
+}
+
+/* Browser UI theming */
+::selection {
+  background-color: var(--tb-highlight-bg);
+  color: var(--tb-highlight-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tb-primary);
+  outline-offset: 2px;
+}
+
+/* Forced Colors / High Contrast mode support */
+@media (forced-colors: active) {
+  :root {
+    --tb-bg: Canvas;
+    --tb-surface: Canvas;
+    --tb-surface-elevated: Canvas;
+    --tb-text: CanvasText;
+    --tb-text-muted: CanvasText;
+    --tb-border: ButtonBorder;
+    --tb-primary: Highlight;
+    --tb-primary-text: HighlightText;
+    --tb-secondary: ButtonFace;
+    --tb-secondary-text: ButtonText;
+    --tb-accent: LinkText;
+    --tb-accent-text: Canvas;
+    --tb-highlight-bg: Highlight;
+    --tb-highlight-text: HighlightText;
+  }
+}
