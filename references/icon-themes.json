@@ -1,0 +1,169 @@
+{
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "note": "Defines reusable icon *themes* (surface, geometry, lighting, stroke, and color-token mappings) only. Contains zero third-party or copyrighted icon artwork.",
+  "colorThemePairing": {
+    "sunset": "frosted-glass",
+    "cherry-editorial": "ink-silhouette",
+    "volt-charcoal": "matte-tactile",
+    "citrus-conservatory": "bold-squircle-kit",
+    "nocturne-cyan": "obsidian-glow",
+    "wine-heavenly": "ink-silhouette",
+    "imperial-gold": "orbital-matte",
+    "bordo-salon": "matte-tactile"
+  },
+  "iconThemes": [
+    {
+      "id": "frosted-glass",
+      "name": "Frosted Glass Duotone",
+      "category": "UI icons & floating app marks",
+      "container": "open-or-soft-float",
+      "cornerRadius": "24% (squircle plates)",
+      "bestModes": ["light", "dark"],
+      "pairedColorThemes": ["sunset", "wine-heavenly", "nocturne-cyan"],
+      "visualGrammar": {
+        "layers": 2,
+        "backLayer": "Solid vibrant accent/primary silhouette shifted diagonally 8-14% behind the glass pane",
+        "frontLayer": "Translucent frosted glass surface (backdrop-filter blur 12-18px, 45-70% tinted white/surface opacity, 1px specular rim)",
+        "innerDetail": "Minimal crisp cutouts (bars, dots, check, plus) with rounded caps",
+        "lighting": "Top-left soft specular sheen + soft hue-matched ambient drop shadow",
+        "strokeWidth": "0px fill-first (1px subtle rim highlight only)"
+      },
+      "useFor": ["productivity UI icon sets", "feature cards", "onboarding illustrations", "floating app emblems"],
+      "avoidFor": ["tiny 12-14px toolbar glyphs (blur becomes muddy—use solid/monoline at <= 16px)"]
+    },
+    {
+      "id": "ink-silhouette",
+      "name": "High-Contrast Ink Mark",
+      "category": "App launcher icons & wordless brand marks",
+      "container": "squircle",
+      "cornerRadius": "22.5%",
+      "bestModes": ["light", "dark"],
+      "pairedColorThemes": ["cherry-editorial", "wine-heavenly", "volt-charcoal"],
+      "visualGrammar": {
+        "layers": 1,
+        "backLayer": "Crisp high-contrast elevated canvas (--tb-surface-elevated in light, --tb-text in inverted dark)",
+        "frontLayer": "Single bold organic geometric silhouette in deep ink (--tb-text or near-black) with optional feathered directional shadow-tail gradient",
+        "innerDetail": "Zero clutter—negative space carries the shape",
+        "lighting": "Flat with soft radial fade tails for subtle motion",
+        "strokeWidth": "Fill-only (solid vector forms)"
+      },
+      "useFor": ["editorial apps", "minimalist brand marks", "favicons (16px-512px)", "iOS/macOS launcher icons"],
+      "avoidFor": ["busy multi-object metaphors or complex dashboards"]
+    },
+    {
+      "id": "obsidian-glow",
+      "name": "Obsidian Edge-Glow",
+      "category": "Dark-first app icons & status badges",
+      "container": "squircle",
+      "cornerRadius": "22.5%",
+      "bestModes": ["dark"],
+      "pairedColorThemes": ["nocturne-cyan", "sunset", "imperial-gold"],
+      "visualGrammar": {
+        "layers": 3,
+        "backLayer": "Deep obsidian glossy base (#050708 to #0E1216) with thin top-edge glass rim",
+        "frontLayer": "Vibrant internal bottom-horizon aurora glow bleeding upward 25-35% from the lower edge using --tb-primary or --tb-accent",
+        "innerDetail": "Clean high-contrast centered geometric glyph (e.g., tapered bars with symmetric edge-to-center opacity falloff)",
+        "lighting": "Top-edge cool rim + intense bottom-edge colored bounce light",
+        "strokeWidth": "1px outer glass rim; clean filled or uniform inner glyph"
+      },
+      "useFor": ["audio/AI/media apps", "developer utilities", "dark hero feature tiles"],
+      "avoidFor": ["bright pastel pages without a dark anchor section"]
+    },
+    {
+      "id": "matte-tactile",
+      "name": "Matte Recessed Hardware",
+      "category": "Industrial app icons & instrument controls",
+      "container": "squircle",
+      "cornerRadius": "22.5%",
+      "bestModes": ["dark", "light"],
+      "pairedColorThemes": ["volt-charcoal", "bordo-salon", "nocturne-cyan"],
+      "visualGrammar": {
+        "layers": 3,
+        "backLayer": "Machined anodized matte squircle with subtle vertical tonal sheen and razor-thin top bevel highlight",
+        "frontLayer": "Sunken pill/rounded-rect recessed bezel bay (inset dark shadow + lower-edge micro highlight)",
+        "innerDetail": "Crisp machined metallic or accent glyphs seated inside the recessed tray",
+        "lighting": "Soft overhead diffuse studio key light (90deg top-down)",
+        "strokeWidth": "Crisp geometric shapes; beveled 1px rims"
+      },
+      "useFor": ["CLI/terminal apps", "developer tools", "security/password vaults", "hardware & audio control UIs"],
+      "avoidFor": ["playful consumer/kids brands or ultra-airy editorial layouts"]
+    },
+    {
+      "id": "inflated-3d",
+      "name": "Playful Inflated 3D",
+      "category": "Expressive app icons & hero tiles",
+      "container": "squircle",
+      "cornerRadius": "23%",
+      "bestModes": ["light", "dark"],
+      "pairedColorThemes": ["citrus-conservatory", "sunset", "imperial-gold"],
+      "visualGrammar": {
+        "layers": 3,
+        "backLayer": "Deep saturated squircle body with soft pillowed rounded bevel edge",
+        "frontLayer": "Chunky soft vinyl/clay floating forms with overlapping loops/rings and smooth specular highlights",
+        "innerDetail": "Simplified bold forms (35-55% thicker than flat icons) with gentle contact shadows",
+        "lighting": "Upper-left key light + glossy curved specular sweep + soft ambient occlusion",
+        "strokeWidth": "No flat strokes; sculpted volume & rim shading"
+      },
+      "useFor": ["consumer apps", "travel/map/globe brands", "creative studios", "friendly SaaS onboarding"],
+      "avoidFor": ["dense 16px table icons or strict legal/financial spreadsheets"]
+    },
+    {
+      "id": "bold-squircle-kit",
+      "name": "Expressive Squircle Badges",
+      "category": "Unified multi-app icon families",
+      "container": "squircle",
+      "cornerRadius": "22.5%",
+      "bestModes": ["light", "dark"],
+      "pairedColorThemes": ["citrus-conservatory", "sunset", "cherry-editorial", "volt-charcoal"],
+      "visualGrammar": {
+        "layers": 2,
+        "backLayer": "Strict uniform squircle canvas; each tile may use a bold flat color, rich gradient, metallic sheen, or subtle dark stage from the active theme",
+        "frontLayer": "One unmistakable focal silhouette filling 55-70% of the safe area (bold glyph, mascot contour, or layered mark)",
+        "innerDetail": "Consistent optical weight and generous 15-22% safe padding across the entire family",
+        "lighting": "Subtle inner top rim highlight unifying disparate tile fills into one cohesive dock/grid",
+        "strokeWidth": "0px filled silhouettes or bold uniform 3-4px sticker outlines"
+      },
+      "useFor": ["app suites/launchers", "integration grids", "dashboard quick-access tiles", "brand ecosystems"],
+      "avoidFor": ["inline body text icons"]
+    },
+    {
+      "id": "orbital-matte",
+      "name": "Orbital Satin Sphere",
+      "category": "Hero brand marks & AI/space emblems",
+      "container": "open-canvas",
+      "cornerRadius": "50% core sphere + dynamic orbital ring",
+      "bestModes": ["light", "dark"],
+      "pairedColorThemes": ["imperial-gold", "nocturne-cyan", "sunset"],
+      "visualGrammar": {
+        "layers": 3,
+        "backLayer": "Back half of an angled glossy ribbon/ring fading slightly darker for depth occlusion",
+        "frontLayer": "Softly shaded matte dark core sphere (subtle top-left studio light gradient)",
+        "innerDetail": "Front ribbon arc sweeping across the equator in a smooth --tb-primary / --tb-secondary gradient",
+        "lighting": "Diffused top-left key on matte sphere + sleek glossy ribbon sheen",
+        "strokeWidth": "No strokes; pure silhouette and tonal occlusion"
+      },
+      "useFor": ["hero product logos", "AI assistants (without generic sparkle clichés)", "splash screens", "planet/network brands"],
+      "avoidFor": ["tiny monochrome favicon slots under 20px without a simplified flat fallback"]
+    },
+    {
+      "id": "neon-outline",
+      "name": "Neon Tube Outline",
+      "category": "Dark-mode navigation & utility icon sets",
+      "container": "open-canvas",
+      "cornerRadius": "Rounded stroke joins & caps (stroke-linecap: round)",
+      "bestModes": ["dark"],
+      "pairedColorThemes": ["imperial-gold", "nocturne-cyan", "volt-charcoal", "sunset"],
+      "visualGrammar": {
+        "layers": 2,
+        "backLayer": "Dark tinted canvas (--tb-bg dark mode) with wide negative space so glow never bleeds into neighbors",
+        "frontLayer": "Uniform monoline rounded outline glyph (2.0-2.5px at 24px viewBox, scaling proportionally)",
+        "innerDetail": "Crisp bright inner highlight rim over saturated --tb-primary / --tb-accent stroke + tight colored outer bloom",
+        "lighting": "Self-emissive tube edge glow with double-layered Gaussian blur (tight 4px core + soft 12px halo)",
+        "strokeWidth": "2.0-2.5px consistent across the entire icon set; round caps & joins"
+      },
+      "useFor": ["dark-mode nav rails", "gaming/streaming UIs", "synth/music tools", "feature showcase grids"],
+      "avoidFor": ["light-mode white backgrounds (glow looks muddy) or tiny dense toolbars"]
+    }
+  ]
+}

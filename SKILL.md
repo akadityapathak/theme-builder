@@ -98,6 +98,12 @@ When a component accepts arbitrary user-supplied background colors, use `contras
 }
 ```
 
+## Step 5: Pair an App Icon Theme
+
+Right after picking the color theme, follow [`skills/icon-theme/SKILL.md`](./skills/icon-theme/SKILL.md) (with [`references/icon-themes.json`](./references/icon-themes.json) and [`themes/icon-themes.css`](./themes/icon-themes.css)) to apply **one** matching icon **style grammar** — such as `frosted-glass`, `ink-silhouette`, `obsidian-glow`, `matte-tactile`, `inflated-3d`, `bold-squircle-kit`, `orbital-matte`, or `neon-outline`.
+
+> **Copyright-safe rule:** Never copy, embed, or redistribute third-party app icons. Style original geometric SVG marks or properly licensed open-source icons with the theme's `--tb-*` tokens and surface recipes.
+
 ## Verification Checklist
 
 - [ ] No leftover `#1877F2`, `#3B82F6`, `#4F46E5`, `#7C3AED`, `#F0F2F5`, or generic pure-white/blue defaults.
@@ -105,4 +111,5 @@ When a component accepts arbitrary user-supplied background colors, use `contras
 - [ ] Both light and dark modes look intentional, legible, and distinct.
 - [ ] `python3 scripts/check_contrast.py references/palettes.json` reports zero failures.
 - [ ] Non-text UI borders and focus rings are clearly visible (≥ 3:1 contrast).
-- [ ] Preview tested via `preview/index.html`.
+- [ ] One cohesive **icon theme** paired from `references/icon-themes.json` using original/licensed artwork only.
+- [ ] Preview tested via `preview/index.html` and `preview/icon-themes.html`.
